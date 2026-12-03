@@ -9,12 +9,45 @@
         // TODO: Mettre la couleur de fond des lignes <tr> du tableau en gris plus ou moins foncé
         // #D3D3D3 pour les lignes impaires
         // #E4E4E4 pour les lignes paires
+        let trIndex = document.getElementsByClassName("listTR");
+
+        for (let i = 0; i < trIndex.length; i++){
+            if (i%2 == 0) // pair
+            {
+                trIndex[i].style.backgroundColor = "#E4E4E4";
+            } else { // impair
+                trIndex[i].style.backgroundColor = "#D3D3D3";
+            }
+        } 
+
 
 
 
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
+        
+        let buttons = document.getElementsByClassName("complete")
+        for (button of buttons) {
+            button.addEventListener("click", function() {
+
+
+            let id = this.getAttribute("taskId");
+
+
+            fetch('/MyTasks/Complete?' + new URLSearchParams({ "id": id }))
+                .then(response => response.json()) // on lit la réponse comme du texte (HTML)
+                .then(htmlData => {
+                    console.log(htmlData);
+
+
+                    //
+                });
+    });
+        }
+        
+        
+
 
 
 
@@ -47,7 +80,7 @@
     <tbody>
         @foreach (var item in Model)
         {
-            <tr>
+            <tr class="listTR">
                 <td>
                     @Html.DisplayFor(modelItem => item.Name)
                 </td>

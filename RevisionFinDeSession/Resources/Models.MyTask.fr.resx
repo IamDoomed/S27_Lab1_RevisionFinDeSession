@@ -129,4 +129,16 @@
   <data name="Project" xml:space="preserve">
     <value>Projet</value>
   </data>
+  <data name="RangeValidation" xml:space="preserve">
+    <value>{0} doit avoir une valeur entre {2} et {1}</value>
+  </data>
+  <data name="RequiredComments" xml:space="preserve">
+    <value>Le champ Commentaires est requis</value>
+  </data>
+  <data name="RequiredName" xml:space="preserve">
+    <value>Le champ Nom est obligatoire</value>
+  </data>
+  <data name="RequiredProjectId" xml:space="preserve">
+    <value>La sélection d'un projet est obligatoire</value>
+  </data>
 </root>

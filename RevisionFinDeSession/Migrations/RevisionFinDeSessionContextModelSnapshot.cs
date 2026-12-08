@@ -43,10 +43,7 @@ namespace RevisionFinDeSession.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
 
-                    b.Property<int?>("ProjectId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("ProjetId")
+                    b.Property<int>("ProjectId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -77,7 +74,9 @@ namespace RevisionFinDeSession.Migrations
                 {
                     b.HasOne("RevisionFinDeSession.Models.Project", null)
                         .WithMany("Taches")
-                        .HasForeignKey("ProjectId");
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("RevisionFinDeSession.Models.Project", b =>

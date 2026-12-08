@@ -28,13 +28,13 @@
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
         
         let buttonsComp = document.getElementsByClassName("complete")
-        for (button of buttonsComp) {
+        for (const button of buttonsComp) {
             button.addEventListener("click", function() {
 
 
             let id = this.getAttribute("taskId");
             let td = button.parentElement;
-                let b = document.createElement("b");
+            let b = document.createElement("b");
 
 
             fetch('/MyTasks/Complete?' + new URLSearchParams({ "id": id }))
@@ -42,8 +42,6 @@
                 .then(htmlData => {
                     b.textContent = (new Date(htmlData)).toLocaleDateString();
                     td.replaceChildren(b);
-                    // console.log((new Date(htmlData)).toLocaleDateString());
-                    // console.log(td)
                 });
             });
         }
@@ -57,20 +55,19 @@
         // Note: Il faut également retirer le <tr> de la table
         // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
         let buttonsDel = document.getElementsByClassName("delete")
-        for (button of buttonsDel) {
+        for (const button of buttonsDel) {
             button.addEventListener("click", function() {
                 let id = this.getAttribute("taskId");
                 parent = button.parentElement.parentElement;
-                fetch('/MyTasks/Delete?' + new URLSearchParams({"id" : id}), {
-                    method: "DELETE"
-                }).then(response => {
-                if (response.ok) {
-                    // also "this.closest" works
-                parent.remove();
-                }
+
+                fetch("/MyTasks/Delete?" + new URLSearchParams({ "id": id }))
+                    .then(response => {
+                    if (response.ok) {
+                        parent.remove();
+                    }
+                });
             });
-        });
-    }
+        }
 
      
     </script>
@@ -91,6 +88,7 @@
                 @Locals["IsDone"]
             </th>
             <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+            <th>Name</th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -113,7 +111,9 @@
                     }
 
                 </td>
-                <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+                <td>
+                 @Html.DisplayFor(modelItem => item.Project.Name)
+                </td>
                 <td>
                     <button type="button" class="btn btn-primary details" taskId="@item.Id">@Locals["Details"]</button>
                     <button type="button" class="btn btn-danger delete" taskId="@item.Id">@Locals["Delete"]</button>

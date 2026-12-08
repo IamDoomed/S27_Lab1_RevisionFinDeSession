@@ -27,23 +27,25 @@
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
         
-        let buttons = document.getElementsByClassName("complete")
-        for (button of buttons) {
+        let buttonsComp = document.getElementsByClassName("complete")
+        for (button of buttonsComp) {
             button.addEventListener("click", function() {
 
 
             let id = this.getAttribute("taskId");
+            let td = button.parentElement;
+                let b = document.createElement("b");
 
 
             fetch('/MyTasks/Complete?' + new URLSearchParams({ "id": id }))
                 .then(response => response.json()) // on lit la réponse comme du texte (HTML)
                 .then(htmlData => {
-                    console.log(htmlData);
-
-
-                    //
+                    b.textContent = (new Date(htmlData)).toLocaleDateString();
+                    td.replaceChildren(b);
+                    // console.log((new Date(htmlData)).toLocaleDateString());
+                    // console.log(td)
                 });
-    });
+            });
         }
         
         
@@ -54,6 +56,21 @@
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
         // Note: Il faut également retirer le <tr> de la table
         // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
+        let buttonsDel = document.getElementsByClassName("delete")
+        for (button of buttonsDel) {
+            button.addEventListener("click", function() {
+                let id = this.getAttribute("taskId");
+                parent = button.parentElement.parentElement;
+                fetch('/MyTasks/Delete?' + new URLSearchParams({"id" : id}), {
+                    method: "DELETE"
+                }).then(response => {
+                if (response.ok) {
+                    // also "this.closest" works
+                parent.remove();
+                }
+            });
+        });
+    }
 
      
     </script>
